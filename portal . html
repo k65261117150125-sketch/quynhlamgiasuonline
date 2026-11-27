@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Học Tập | Gia Sư Môn Vật Lí THPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --navy-dark: #0f254a;
+      --navy: #16376e;
+      --blue-accent: #2563eb;
+      --blue-soft: #eff6ff;
+      --green-soft: #dcfce7;
+      --green-text: #166534;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --red-soft: #fee2e2;
+      --red-text: #991b1b;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 16px rgba(15, 37, 74, 0.06);
+      --shadow-md: 0 14px 34px rgba(15, 37, 74, 0.11);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --transition: all 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--blue-accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--blue-accent); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--navy); background: var(--blue-soft); }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    .role-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+    }
+
+    .role-pill.admin {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    /* ================= AUTH VIEW ================= */
+    .auth-container {
+      max-width: 480px;
+      margin: 44px auto;
+      padding: 0 20px;
+    }
+
+    .auth-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .auth-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .auth-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-page);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .auth-tab.active {
+      background: #fff;
+      color: var(--navy-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: var(--transition);
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 13px;
+      font-size: 0.96rem;
+      margin-top: 6px;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert-error { background: var(--red-soft); color: var(--red-text); }
+    .alert-success { background: var(--green-soft); color: var(--green-text); }
+
+    .demo-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+    }
+
+    .demo-box p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .demo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ================= DASHBOARD LAYOUT ================= */
+    .dashboard-wrap {
+      max-width: 1200px;
+      margin: 26px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 90px;
+    }
+
+    .user-mini-card {
+      padding: 14px;
+      background: var(--blue-soft);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .user-mini-card strong {
+      display: block;
+      color: var(--navy-dark);
+      font-size: 0.98rem;
+    }
+
+    .user-mini-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .side-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .side-btn:hover {
+      background: var(--bg-page);
+      color: var(--navy-dark);
+    }
+
+    .side-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .main-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .panel-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-card strong {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .content-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px;
+      background: var(--bg-page);
+      color: var(--navy-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 12px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-accent); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-text); }
+    .badge-green { background: var(--green-soft); color: var(--green-text); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .dashboard-wrap {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .side-btn {
+        width: auto;
+        white-space: nowrap;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .form-row-2, .demo-btns {
+        grid-template-columns: 1fr;
+      }
+      .auth-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">⚛</span>
+        <span>Gia Sư Vật Lí THPT</span>
+      </a>
+
+      <div class="topbar-right">
+        <span id="navRoleBadge" class="role-pill hidden">Học viên</span>
+        <a href="index.html" class="btn btn-outline">← Trang chủ</a>
+        <button id="logoutBtn" class="btn btn-danger hidden">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
+  <section id="authSection" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Cổng Học Tập Trực Tuyến</h1>
+        <p>Đăng nhập để xem lịch học, bài tập &amp; kết quả chấm chữa</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">Đăng nhập</button>
+        <button type="button" class="auth-tab" data-tab="register">Đăng ký học viên</button>
+      </div>
+
+      <div id="authAlert" class="alert-box"></div>
+
+      <!-- Form Đăng nhập -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="example@gmail.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="loginSubmitBtn">Đăng nhập hệ thống</button>
+      </form>
+
+      <!-- Form Đăng ký -->
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label for="regName">Họ và tên học viên</label>
+          <input type="text" id="regName" class="form-control" placeholder="Nguyễn Văn An" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPhone">Số điện thoại / Zalo</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="09xx xxx xxx" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regGrade">Khối lớp</label>
+            <select id="regGrade" class="form-control">
+              <option value="Lớp 12">Lớp 12 (Ôn thi THPT)</option>
+              <option value="Lớp 11">Lớp 11</option>
+              <option value="Lớp 10">Lớp 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email đăng ký</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="example@gmail.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input type="password" id="regPassword" class="form-control" minlength="6" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="regSubmitBtn">Tạo tài khoản học viên</button>
+      </form>
+
+      <!-- Chế độ xem thử giao diện khi chưa cấu hình Supabase -->
+      <div class="demo-box" id="demoBox">
+        <p>⚡ Xem thử khung giao diện (chưa cần gắn khóa Supabase):</p>
+        <div class="demo-btns">
+          <button type="button" class="btn btn-outline" id="previewStudentBtn">🎓 Giao diện Học viên</button>
+          <button type="button" class="btn btn-outline" id="previewAdminBtn">👨‍🏫 Giao diện Gia sư</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. DASHBOARD HỌC VIÊN ================= -->
+  <section id="studentDashboard" class="dashboard-wrap hidden">
+    <aside class="sidebar">
+      <div class="user-mini-card">
+        <strong id="stuNameDisplay">Nguyễn Văn An</strong>
+        <span id="stuMetaDisplay">Lớp 12 • Học viên</span>
+      </div>
+      <ul class="side-nav" id="studentSideNav">
+        <li><button class="side-btn active" data-panel="stu-overview">🏠 Tổng quan</button></li>
+        <li><button class="side-btn" data-panel="stu-schedule">📅 Lịch học cá nhân</button></li>
+        <li><button class="side-btn" data-panel="stu-assignments">📝 Bài tập &amp; Nộp bài</button></li>
+        <li><button class="side-btn" data-panel="stu-results">📊 Điểm &amp; Nhận xét</button></li>
+      </ul>
+    </aside>
+
+    <div class="main-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Không gian học tập của bạn</h2>
+          <p>Theo dõi lịch học Google Meet, bài tập chuyên đề và đánh giá chi tiết từ gia sư</p>
+        </div>
+        <a href="https://zalo.me/0961927008" target="_blank" class="btn btn-primary">💬 Nhắn Zalo Gia sư</a>
+      </div>
+
+      <!-- Tab: Tổng quan -->
+      <div class="stu-tab-panel" id="stu-overview">
+        <div class="stats-row" style="margin-bottom: 20px;">
+          <div class="stat-card">
+            <small>Buổi học sắp tới</small>
+            <strong>02 buổi</strong>
+          </div>
+          <div class="stat-card">
+            <small>Bài tập cần nộp</small>
+            <strong>01 bài</strong>
+          </div>
+          <div class="stat-card">
+            <small>Điểm trung bình</small>
+            <strong>9,25đ</strong>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>📅 Buổi học gần nhất</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chuyên đề</th>
+                  <th>Thời gian</th>
+                  <th>Trạng thái</th>
+                  <th>Phòng học</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dao động điều hòa — Phương trình &amp; Đồ thị</td>
+                  <td>Thứ 5 • 19:30 – 21:00</td>
+                  <td><span class="badge badge-blue">Sắp diễn ra</span></td>
+                  <td><a href="#" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.8rem;">Vào Google Meet</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Lịch học cá nhân -->
+      <div class="stu-tab-panel hidden" id="stu-schedule">
+        <div class="content-card">
+          <h3>📅 Lịch học cá nhân của bạn</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">(Khung giao diện mẫu — Giai đoạn 2 sẽ tải dữ liệu thật từ bảng <code>schedules</code>)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày học</th>
+                  <th>Giờ học</th>
+                  <th>Nội dung / Chuyên đề</th>
+                  <th>Link Meet</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>22/05/2025</td>
+                  <td>19:30 – 21:00</td>
+                  <td>Dao động điều hòa (Buổi 1)</td>
+                  <td><a href="#">meet.google.com/abc-xyz</a></td>
+                  <td><span class="badge badge-blue">Sắp tới</span></td>
+                </tr>
+                <tr>
+                  <td>18/05/2025</td>
+                  <td>19:30 – 21:00</td>
+                  <td>Kiểm tra đánh giá năng lực đầu vào</td>
+                  <td>—</td>
+                  <td><span class="badge badge-green">Đã hoàn thành</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Bài tập & Nộp bài -->
+      <div class="stu-tab-panel hidden" id="stu-assignments">
+        <div class="content-card">
+          <h3>📝 Danh sách bài tập &amp; Khung nộp bài</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">Học viên có thể dán link Google Drive hoặc tải ảnh chụp bài làm ở Giai đoạn 2.</p>
+
+          <div style="border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+              <strong style="color: var(--navy-dark);">Phiếu bài tập số 01: Con lắc lò xo</strong>
+              <span class="badge badge-amber">Hạn nộp: 24/05 • Chưa nộp</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">Làm 15 câu trắc nghiệm bản chất &amp; 3 bài tự luận phân tích lực đàn hồi.</p>
+            <div class="form-row-2">
+              <input type="url" class="form-control" placeholder="Dán link Google Drive bài làm..." />
+              <input type="file" accept="image/*" class="form-control" />
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top: 12px;" onclick="alert('Chức năng lưu bài nộp thật sẽ được hoàn thiện ở bước 2!')">Nộp bài làm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Điểm & Nhận xét -->
+      <div class="stu-tab-panel hidden" id="stu-results">
+        <div class="content-card">
+          <h3>📊 Kết quả chấm bài &amp; Nhận xét từ gia sư</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bài tập</th>
+                  <th>Ngày nộp</th>
+                  <th>Điểm số</th>
+                  <th>Nhận xét chi tiết của gia sư</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Đề khảo sát năng lực đầu vào</td>
+                  <td>18/05/2025</td>
+                  <td><strong style="color: var(--blue-accent);">9,25 / 10</strong></td>
+                  <td>Tư duy gốc khá tốt, cần chú ý đổi đơn vị chuẩn SI ở câu 12 và 14.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. DASHBOARD GIA SƯ (ADMIN) ================= -->
+  <section id="adminDashboard" class="dashboard-wrap hidden">
+    <aside class="sidebar">
+      <div class="user-mini-card" style="background: var(--amber-soft);">
+        <strong id="adminNameDisplay">Phạm Quỳnh Lâm</strong>
+        <span>Gia sư quản trị (Admin)</span>
+      </div>
+      <ul class="side-nav" id="adminSideNav">
+        <li><button class="side-btn active" data-panel="adm-overview">📊 Tổng quan lớp học</button></li>
+        <li><button class="side-btn" data-panel="adm-students">👥 Quản lý học viên</button></li>
+        <li><button class="side-btn" data-panel="adm-schedule">📅 Tạo &amp; Xếp lịch học</button></li>
+        <li><button class="side-btn" data-panel="adm-assign">📚 Giao bài tập mới</button></li>
+        <li><button class="side-btn" data-panel="adm-grade">✅ Chấm bài &amp; Nhận xét</button></li>
+      </ul>
+    </aside>
+
+    <div class="main-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Bảng điều khiển Gia sư (Admin)</h2>
+          <p>Quản lý toàn bộ học viên, lịch dạy Google Meet, giao bài tập và chấm điểm</p>
+        </div>
+      </div>
+
+      <!-- Tab: Tổng quan -->
+      <div class="adm-tab-panel" id="adm-overview">
+        <div class="stats-row">
+          <div class="stat-card">
+            <small>Tổng số học viên</small>
+            <strong id="statTotalStudents">0</strong>
+          </div>
+          <div class="stat-card">
+            <small>Buổi học đã xếp</small>
+            <strong>04</strong>
+          </div>
+          <div class="stat-card">
+            <small>Bài nộp chờ chấm</small>
+            <strong>02</strong>
+          </div>
+        </div>
+
+        <div class="content-card" style="margin-top: 20px;">
+          <h3>📌 Hướng dẫn thao tác nhanh</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            • Học viên mới tự đăng ký tài khoản ở trang Đăng ký sẽ tự động xuất hiện ở mục <strong>Quản lý học viên</strong>.<br />
+            • Ở bước tiếp theo, chúng ta sẽ gắn code lưu/tải dữ liệu thật cho các nút <strong>Xếp lịch</strong>, <strong>Giao bài tập</strong> và <strong>Chấm điểm</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab: Quản lý học viên -->
+      <div class="adm-tab-panel hidden" id="adm-students">
+        <div class="content-card">
+          <h3>👥 Danh sách học viên đã đăng ký</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Họ và tên</th>
+                  <th>Khối lớp</th>
+                  <th>SĐT / Zalo</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsTableBody">
+                <tr>
+                  <td colspan="4" style="color: var(--text-muted); text-align: center;">Đang tải danh sách học viên...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Tạo & Xếp lịch học -->
+      <div class="adm-tab-panel hidden" id="adm-schedule">
+        <div class="content-card">
+          <h3>📅 Xếp lịch học mới cho học viên</h3>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Chọn học viên</label>
+              <select class="form-control" id="scheduleStudentSelect">
+                <option>-- Chọn học viên --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tên chuyên đề / Buổi học</label>
+              <input type="text" class="form-control" placeholder="VD: Chương 1 - Dao động cơ" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Ngày học</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Khung giờ</label>
+              <input type="text" class="form-control" placeholder="19:30 - 21:00" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Link Google Meet</label>
+            <input type="url" class="form-control" placeholder="https://meet.google.com/..." />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="alert('Khung giao diện đã sẵn sàng. Giai đoạn 2 sẽ kết nối lưu lịch thật vào Supabase!')">+ Lưu lịch học</button>
+        </div>
+      </div>
+
+      <!-- Tab: Giao bài tập mới -->
+      <div class="adm-tab-panel hidden" id="adm-assign">
+        <div class="content-card">
+          <h3>📚 Giao bài tập mới</h3>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Giao cho học viên</label>
+              <select class="form-control">
+                <option>Tất cả học viên</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Hạn nộp bài</label>
+              <input type="datetime-local" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tiêu đề bài tập</label>
+            <input type="text" class="form-control" placeholder="VD: Phiếu bài tập Sóng cơ - Buổi 3" />
+          </div>
+          <div class="form-group">
+            <label>Link đề bài (Google Drive / PDF)</label>
+            <input type="url" class="form-control" placeholder="https://drive.google.com/..." />
+          </div>
+          <div class="form-group">
+            <label>Ghi chú / Yêu cầu</label>
+            <textarea class="form-control" rows="3" placeholder="Hướng dẫn làm bài..."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="alert('Khung giao bài đã sẵn sàng cho Giai đoạn 2!')">+ Giao bài tập</button>
+        </div>
+      </div>
+
+      <!-- Tab: Chấm bài & Nhận xét -->
+      <div class="adm-tab-panel hidden" id="adm-grade">
+        <div class="content-card">
+          <h3>✅ Bài nộp chờ chấm điểm</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Học viên</th>
+                  <th>Bài tập</th>
+                  <th>Bài làm</th>
+                  <th>Nhập điểm</th>
+                  <th>Nhận xét</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nguyễn Văn An</td>
+                  <td>Phiếu 01: Con lắc lò xo</td>
+                  <td><a href="#">Xem Link / Ảnh</a></td>
+                  <td><input type="number" step="0.25" min="0" max="10" class="form-control" style="width: 80px;" placeholder="9.5" /></td>
+                  <td><input type="text" class="form-control" placeholder="Nhận xét bài làm..." /></td>
+                  <td><button class="btn btn-primary" style="padding: 7px 14px;" onclick="alert('Sẽ lưu điểm thật vào bảng submissions ở bước 2!')">Lưu</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // BƯỚC QUAN TRỌNG: DÁN 2 THÔNG TIN SUPABASE CỦA BẠN VÀO ĐÂY
+    // Lấy tại: Supabase Dashboard -> Project Settings -> API
+    // =========================================================================
+    const SUPABASE_URL = 'https://tjhxdjthhqqrclsdbwtz.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_905P06_j0J8kgC6vl5C2ww_j4TSQwiC';
+
+    const isConfigured =
+      SUPABASE_URL !== 'YOUR_SUPABASE_URL' &&
+      SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
+
+    const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    // Elements
+    const authSection = document.getElementById('authSection');
+    const studentDashboard = document.getElementById('studentDashboard');
+    const adminDashboard = document.getElementById('adminDashboard');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const navRoleBadge = document.getElementById('navRoleBadge');
+    const authAlert = document.getElementById('authAlert');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    function showAlert(msg, type = 'error') {
+      authAlert.textContent = msg;
+      authAlert.className = 'alert-box ' + (type === 'success' ? 'alert-success' : 'alert-error');
+      authAlert.style.display = 'block';
+    }
+
+    function hideAlert() {
+      authAlert.style.display = 'none';
+    }
+
+    // Chuyển tab Đăng nhập / Đăng ký
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        hideAlert();
+        if (tab.dataset.tab === 'login') {
+          loginForm.classList.remove('hidden');
+          registerForm.classList.add('hidden');
+        } else {
+          loginForm.classList.add('hidden');
+          registerForm.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Chuyển tab trong Sidebar (cả Student & Admin)
+    function setupSidebarTabs(navId, panelClass) {
+      const buttons = document.querySelectorAll(`#${navId} .side-btn`);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll(`.${panelClass}`).forEach(p => p.classList.add('hidden'));
+          document.getElementById(btn.dataset.panel).classList.remove('hidden');
+        });
+      });
+    }
+    setupSidebarTabs('studentSideNav', 'stu-tab-panel');
+    setupSidebarTabs('adminSideNav', 'adm-tab-panel');
+
+    // Hiển thị giao diện theo vai trò
+    function renderRoleDashboard(profile) {
+      authSection.classList.add('hidden');
+      logoutBtn.classList.remove('hidden');
+      navRoleBadge.classList.remove('hidden');
+
+      if (profile.role === 'admin') {
+        studentDashboard.classList.add('hidden');
+        adminDashboard.classList.remove('hidden');
+        navRoleBadge.textContent = 'Gia sư (Admin)';
+        navRoleBadge.classList.add('admin');
+        document.getElementById('adminNameDisplay').textContent = profile.full_name;
+        loadAdminStudents();
+      } else {
+        adminDashboard.classList.add('hidden');
+        studentDashboard.classList.remove('hidden');
+        navRoleBadge.textContent = 'Học viên';
+        navRoleBadge.classList.remove('admin');
+        document.getElementById('stuNameDisplay').textContent = profile.full_name;
+        document.getElementById('stuMetaDisplay').textContent = `${profile.grade || 'THPT'} • Học viên`;
+      }
+    }
+
+    // Tải danh sách học viên thật cho Admin (nếu đã nối Supabase)
+    async function loadAdminStudents() {
+      const tbody = document.getElementById('adminStudentsTableBody');
+      const select = document.getElementById('scheduleStudentSelect');
+
+      if (!sb) {
+        document.getElementById('statTotalStudents').textContent = '2';
+        tbody.innerHTML = `
+          <tr><td>Nguyễn Văn An</td><td>Lớp 12</td><td>0912 345 678</td><td>an.nguyen@gmail.com</td></tr>
+          <tr><td>Trần Minh Anh</td><td>Lớp 11</td><td>0987 654 321</td><td>minhanh@gmail.com</td></tr>
+        `;
+        return;
+      }
+
+      const { data, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('role', 'student')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="4">Lỗi tải dữ liệu: ${error.message}</td></tr>`;
+        return;
+      }
+
+      document.getElementById('statTotalStudents').textContent = data.length;
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có học viên nào đăng ký.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.map(st => `
+        <tr>
+          <td><strong>${st.full_name}</strong></td>
+          <td><span class="badge badge-blue">${st.grade || '—'}</span></td>
+          <td>${st.phone || '—'}</td>
+          <td>${st.email}</td>
+        </tr>
+      `).join('');
+
+      select.innerHTML = '<option value="">-- Chọn học viên --</option>' +
+        data.map(st => `<option value="${st.id}">${st.full_name} (${st.grade})</option>`).join('');
+    }
+
+    // Xử lý Đăng nhập thật
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+      if (!sb) {
+        showAlert('Bạn chưa điền SUPABASE_URL và SUPABASE_ANON_KEY. Hãy dùng 2 nút Xem thử giao diện bên dưới nhé!');
+        return;
+      }
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.textContent = 'Đang đăng nhập...';
+      btn.disabled = true;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.textContent = 'Đăng nhập hệ thống';
+      btn.disabled = false;
+
+      if (error) {
+        showAlert('Sai email hoặc mật khẩu: ' + error.message);
+        return;
+      }
+
+      await fetchProfileAndEnter(data.user.id);
+    });
+
+    // Xử lý Đăng ký thật
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+      if (!sb) {
+        showAlert('Bạn chưa điền SUPABASE_URL và SUPABASE_ANON_KEY. Hãy dùng 2 nút Xem thử giao diện bên dưới nhé!');
+        return;
+      }
+
+      const full_name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const grade = document.getElementById('regGrade').value;
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.textContent = 'Đang tạo tài khoản...';
+      btn.disabled = true;
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name, phone, grade } }
+      });
+
+      btn.textContent = 'Tạo tài khoản học viên';
+      btn.disabled = false;
+
+      if (error) {
+        showAlert('Đăng ký thất bại: ' + error.message);
+        return;
+      }
+
+      if (data.session) {
+        await fetchProfileAndEnter(data.user.id);
+      } else {
+        showAlert('Đăng ký thành công! Vui lòng kiểm tra email để xác nhận (hoặc tắt Confirm Email trong Supabase).', 'success');
+      }
+    });
+
+    // Lấy role từ bảng profiles
+    async function fetchProfileAndEnter(userId) {
+      const { data: profile, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .single();
+
+      if (error || !profile) {
+        showAlert('Không tìm thấy thông tin tài khoản trong bảng profiles.');
+        return;
+      }
+      renderRoleDashboard(profile);
+    }
+
+    // Đăng xuất
+    logoutBtn.addEventListener('click', async () => {
+      if (sb) await sb.auth.signOut();
+      studentDashboard.classList.add('hidden');
+      adminDashboard.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+      navRoleBadge.classList.add('hidden');
+      authSection.classList.remove('hidden');
+    });
+
+    // Nút xem thử giao diện Demo
+    document.getElementById('previewStudentBtn').addEventListener('click', () => {
+      renderRoleDashboard({ full_name: 'Nguyễn Văn An (Demo)', grade: 'Lớp 12', role: 'student' });
+    });
+
+    document.getElementById('previewAdminBtn').addEventListener('click', () => {
+      renderRoleDashboard({ full_name: 'Phạm Quỳnh Lâm (Demo)', role: 'admin' });
+    });
+
+    // Tự động kiểm tra phiên đăng nhập khi load lại trang
+    (async () => {
+      if (!sb) return;
+      document.getElementById('demoBox').classList.add('hidden');
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        await fetchProfileAndEnter(session.user.id);
+      }
+    })();
+  </script>
+</body>
+</html>
