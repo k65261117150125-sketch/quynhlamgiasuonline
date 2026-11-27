@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phạm Quỳnh Lâm | Gia Sư Vật Lí Luyện Thi THPT</title>
+  <title>Gia Sư Môn Vật Lí THPT | Khoa Học Dữ Liệu — ĐH Ngoại Thương (FTU)</title>
+  <meta name="description" content="Hồ sơ năng lực giảng dạy & luyện thi Gia sư môn Vật lí THPT - Sinh viên ngành Khoa học Dữ liệu, Trường Đại học Ngoại thương (FTU). Tặng 01 buổi học thử miễn phí." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-cream: #f6f1e1;
-      --bg-card: #ffffff;
-      --navy: #1c356b;
-      --royal: #2d55a6;
-      --royal-light: #e8eef9;
-      --text-main: #1d2939;
-      --text-muted: #4b5563;
-      --border-soft: rgba(28, 53, 107, 0.12);
-      --shadow-sm: 0 6px 20px rgba(28, 53, 107, 0.06);
-      --shadow-md: 0 14px 36px rgba(28, 53, 107, 0.12);
-      --radius-lg: 20px;
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --navy-dark: #0f254a;
+      --navy: #16376e;
+      --blue-accent: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber-soft: #fef3c7;
+      --amber-border: rgba(245, 158, 11, 0.4);
+      --amber-text: #92400e;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 16px rgba(15, 37, 74, 0.06);
+      --shadow-md: 0 14px 34px rgba(15, 37, 74, 0.11);
+      --radius-lg: 22px;
       --radius-md: 14px;
       --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
@@ -33,56 +38,32 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
+      background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
-      position: relative;
     }
-
-    /* Họa tiết Vật lí nền */
-    .physics-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      opacity: 0.07;
-    }
-
-    .physics-symbol {
-      position: absolute;
-      font-weight: 800;
-      color: var(--navy);
-      user-select: none;
-    }
-
-    .sym-1 { top: 14%; left: 4%; font-size: 3.5rem; transform: rotate(-12deg); }
-    .sym-2 { top: 42%; right: 4%; font-size: 4rem; transform: rotate(10deg); }
-    .sym-3 { bottom: 18%; left: 6%; font-size: 2.5rem; }
-    .sym-4 { bottom: 10%; right: 6%; font-size: 2.8rem; }
 
     .container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
+      padding: 0 20px;
     }
 
-    /* Navbar */
+    /* ================= NAVBAR ================= */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(246, 241, 225, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border);
       transition: var(--transition);
     }
 
@@ -90,66 +71,70 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .nav-inner {
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      gap: 12px;
+      height: 70px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
-      color: var(--navy);
+      color: var(--navy-dark);
       font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--blue-accent));
+      color: #fff;
       display: grid;
       place-items: center;
-      background: var(--navy);
-      color: #fff;
-      border-radius: 10px;
+      flex-shrink: 0;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: clamp(12px, 2vw, 26px);
       list-style: none;
     }
 
-    .nav-links a {
+    .nav-menu a {
       text-decoration: none;
       color: var(--text-main);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: clamp(0.82rem, 1.15vw, 0.94rem);
+      white-space: nowrap;
       transition: var(--transition);
       position: relative;
     }
 
-    .nav-links a:hover {
-      color: var(--royal);
+    .nav-menu a:hover {
+      color: var(--blue-accent);
     }
 
-    .nav-links a::after {
+    .nav-menu a::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: -4px;
       width: 0;
       height: 2px;
-      background: var(--royal);
+      background: var(--blue-accent);
       transition: var(--transition);
     }
 
-    .nav-links a:hover::after {
+    .nav-menu a:hover::after {
       width: 100%;
     }
 
@@ -157,14 +142,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
+      gap: 7px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: clamp(0.82rem, 1.1vw, 0.9rem);
       text-decoration: none;
-      cursor: pointer;
       border: none;
+      cursor: pointer;
+      white-space: nowrap;
       transition: var(--transition);
       font-family: inherit;
     }
@@ -172,24 +158,12 @@
     .btn-primary {
       background: var(--navy);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(28, 53, 107, 0.22);
+      box-shadow: 0 6px 16px rgba(22, 55, 110, 0.22);
+      flex-shrink: 0;
     }
 
     .btn-primary:hover {
-      background: var(--royal);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(45, 85, 166, 0.28);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--navy);
-      border: 2px solid var(--navy);
-    }
-
-    .btn-outline:hover {
-      background: var(--navy);
-      color: #fff;
+      background: var(--blue-accent);
       transform: translateY(-2px);
     }
 
@@ -197,141 +171,73 @@
       display: none;
       background: none;
       border: none;
+      color: var(--navy-dark);
       cursor: pointer;
-      color: var(--navy);
       padding: 6px;
     }
 
-    /* Hero Section */
-    .hero {
-      padding: 64px 0 56px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--royal-light);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(45, 85, 166, 0.2);
-    }
-
-    .hero-badge span.dot {
-      width: 8px;
-      height: 8px;
-      background: var(--royal);
-      border-radius: 50%;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.5; }
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.35rem);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .hero-subtitle {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--royal);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hero-desc {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
       gap: 14px;
-      margin-bottom: 28px;
+      padding: 16px 20px 22px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero-tags {
+    .mobile-drawer.open {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
-    .tag-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ================= HERO: ẢNH TRÁI - GIỚI THIỆU PHẢI ================= */
+    .hero {
+      padding: 40px 0 38px;
+      background: radial-gradient(circle at 12% 20%, rgba(37, 99, 235, 0.08), transparent 45%),
+                  radial-gradient(circle at 90% 80%, rgba(22, 55, 110, 0.05), transparent 40%);
+    }
+
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
       box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
     }
 
-    /* Avatar Frame */
-    .hero-visual {
+    /* Compact Avatar Left */
+    .hero-avatar-col {
       display: flex;
-      justify-content: center;
-      position: relative;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
-    .avatar-wrapper {
-      position: relative;
-      width: 330px;
-      height: 390px;
+    .avatar-box {
+      width: 210px;
+      height: 240px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid var(--blue-soft);
+      box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, #dbeafe, #e2e8f0);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .avatar-bg-shape {
-      position: absolute;
-      inset: 14px 0 0 18px;
-      background: linear-gradient(135deg, var(--navy), var(--royal));
-      border-radius: 28px;
-      transform: rotate(3deg);
-      opacity: 0.9;
-    }
-
-    .avatar-card {
       position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 28px;
-      overflow: hidden;
-      border: 5px solid #fff;
-      box-shadow: var(--shadow-md);
-      background: #e5e7eb;
     }
 
-    .avatar-card img {
+    .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -339,117 +245,120 @@
       display: block;
     }
 
-    .float-badge {
-      position: absolute;
-      background: #fff;
-      padding: 10px 14px;
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-soft);
-      display: flex;
+    .avatar-fallback {
+      display: none;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
+      text-align: center;
+      padding: 16px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .avatar-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mini-stat-pill {
+      background: var(--blue-soft);
+      color: var(--navy-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    /* Intro Right */
+    .hero-subtop {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-degree {
+      font-size: 1rem;
       font-weight: 700;
       color: var(--navy);
-      z-index: 2;
-      animation: floatY 4s ease-in-out infinite;
+      margin-bottom: 14px;
     }
 
-    .float-badge.top-left {
-      top: 18px;
-      left: -26px;
+    .hero-intro-box {
+      background: var(--bg-page);
+      border-left: 4px solid var(--blue-accent);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
     }
 
-    .float-badge.bottom-right {
-      bottom: 22px;
-      right: -22px;
-      animation-delay: 1.5s;
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
     }
 
-    .float-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--royal-light);
-      color: var(--royal);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
+    .chip {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    .chip-promo {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+      font-weight: 700;
     }
 
-    /* Quick Stats */
-    .stats-strip {
-      margin: 12px 0 64px;
+    /* ================= SECTIONS ================= */
+    .section {
+      padding: 46px 0;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      background: var(--navy);
-      color: #fff;
-      padding: 28px 32px;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
+    .section-head {
+      margin-bottom: 26px;
     }
 
-    .stat-item {
-      text-align: center;
-      position: relative;
-    }
-
-    .stat-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: -9px;
-      top: 15%;
-      height: 70%;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .stat-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.8);
-      font-weight: 500;
-    }
-
-    /* Section Commons */
-    section.section {
-      padding: 64px 0;
-    }
-
-    .section-header {
-      margin-bottom: 36px;
-    }
-
-    .section-kicker {
+    .section-num {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--royal);
-      margin-bottom: 8px;
+      color: var(--blue-accent);
+      margin-bottom: 4px;
     }
 
     .section-title {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-size: clamp(1.42rem, 2.5vw, 1.95rem);
       font-weight: 800;
-      color: var(--navy);
+      color: var(--navy-dark);
       display: flex;
       align-items: center;
       gap: 14px;
@@ -459,341 +368,376 @@
       content: "";
       flex: 1;
       height: 2px;
-      background: linear-gradient(90deg, var(--royal), transparent);
-      opacity: 0.35;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), transparent);
     }
 
-    /* Education & Achievements */
-    .two-col-grid {
+    /* 1. Orientation Card */
+    .philosophy-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1.3fr 0.9fr;
       gap: 28px;
+      align-items: center;
+    }
+
+    .philosophy-card p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .philosophy-card strong {
+      color: var(--navy-dark);
+    }
+
+    .pillar-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-mini {
+      background: var(--blue-soft);
+      color: var(--navy-dark);
+      padding: 11px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.89rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 2. Achievements */
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
     }
 
     .card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border-radius: var(--radius-lg);
-      padding: 32px;
-      border: 1px solid var(--border-soft);
+      padding: 26px;
+      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       transition: var(--transition);
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
 
-    .card-head {
+    .achieve-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .achieve-table thead th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--navy-dark);
+      color: #fff;
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .achieve-table thead th:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+
+    .achieve-table thead th:last-child {
+      text-align: right;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .achieve-table tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .achieve-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .achieve-table tbody td {
+      padding: 14px;
+      font-size: 0.94rem;
+    }
+
+    .achieve-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .achieve-table tbody td:last-child {
+      text-align: right;
+      font-weight: 800;
+      color: var(--blue-accent);
+      white-space: nowrap;
+    }
+
+    .gpa-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--royal-light);
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .card-head h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .edu-school {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .edu-major {
-      color: var(--royal);
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      gap: 8px;
     }
 
     .gpa-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
 
     .gpa-item {
-      background: var(--bg-cream);
-      padding: 10px 14px;
+      background: var(--bg-page);
+      padding: 12px 14px;
       border-radius: 12px;
     }
 
-    .gpa-top {
+    .gpa-row {
       display: flex;
       justify-content: space-between;
       font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--navy);
-      margin-bottom: 6px;
+      font-size: 0.89rem;
+      color: var(--navy-dark);
+      margin-bottom: 7px;
     }
 
-    .gpa-bar {
+    .gpa-track {
       width: 100%;
       height: 8px;
-      background: rgba(28, 53, 107, 0.12);
       border-radius: 999px;
+      background: #cbd5e1;
       overflow: hidden;
     }
 
     .gpa-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--navy), var(--royal));
-      border-radius: 999px;
       width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy), var(--blue-accent));
       transition: width 1.1s ease-out;
     }
 
-    .achievement-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .achievement-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px;
-      background: var(--bg-cream);
-      border-radius: 14px;
-      border-left: 4px solid var(--royal);
-    }
-
-    .achievement-item strong {
-      display: block;
-      color: var(--navy);
-      font-size: 1rem;
-      margin-bottom: 2px;
-    }
-
-    .achievement-item span {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Teaching Method */
+    /* 3. Method Cards */
     .method-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
     .method-card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      border: 1px solid var(--border-soft);
+      padding: 26px;
+      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       display: flex;
-      gap: 18px;
-      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
       transition: var(--transition);
     }
 
     .method-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(45, 85, 166, 0.35);
+      border-color: rgba(37, 99, 235, 0.35);
       box-shadow: var(--shadow-md);
     }
 
-    .method-num {
-      width: 44px;
-      height: 44px;
+    .method-badge {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: var(--navy);
+      background: var(--navy-dark);
       color: #fff;
       font-weight: 800;
-      font-size: 1.05rem;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
-    }
-
-    .method-card h4 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .method-card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    /* Contact & Class Info */
-    .contact-wrapper {
-      background: var(--navy);
-      color: #fff;
-      border-radius: 26px;
-      padding: 44px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-wrapper::before {
-      content: "v = λf";
-      position: absolute;
-      right: 28px;
-      bottom: 18px;
-      font-size: 4rem;
-      font-weight: 800;
-      opacity: 0.06;
-      pointer-events: none;
-    }
-
-    .contact-info h3 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .contact-info > p {
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 28px;
       font-size: 0.98rem;
     }
 
-    .info-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
+    .method-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.35;
     }
 
-    .info-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 14px 16px;
+    .method-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* 4. Teaching Info & Direct Contact */
+    .contact-section-box {
+      background: linear-gradient(135deg, var(--navy-dark), #1e3a8a);
+      color: #fff;
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 18px;
       border-radius: 14px;
     }
 
-    .info-pill small {
+    .info-item.promo {
+      background: rgba(254, 243, 199, 0.14);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .info-item small {
       display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 3px;
-    }
-
-    .info-pill strong {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .contact-direct {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .contact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 12px 16px;
-      border-radius: 12px;
-    }
-
-    .contact-row-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-    }
-
-    .copy-btn {
-      background: #fff;
-      color: var(--navy);
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: var(--transition);
-      font-family: inherit;
-    }
-
-    .copy-btn:hover {
-      background: var(--bg-cream);
-      transform: scale(1.03);
-    }
-
-    /* Quick Inquiry Form */
-    .contact-form {
-      background: #fff;
-      color: var(--text-main);
-      padding: 28px;
-      border-radius: 18px;
-    }
-
-    .contact-form h4 {
-      color: var(--navy);
-      font-size: 1.15rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #93c5fd;
+      margin-bottom: 4px;
     }
 
-    .form-group {
-      margin-bottom: 14px;
+    .info-item.promo small {
+      color: #fcd34d;
     }
 
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--navy);
+    .info-item p {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    /* Direct CTA Panel */
+    .direct-panel {
+      background: #fff;
+      color: var(--navy-dark);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .direct-panel h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
       margin-bottom: 5px;
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #d1d5db;
-      font-family: inherit;
-      font-size: 0.94rem;
+    .direct-panel > p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
       transition: var(--transition);
-      outline: none;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--royal);
-      box-shadow: 0 0 0 3px rgba(45, 85, 166, 0.15);
+    .cta-zalo {
+      background: #0068ff;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(0, 104, 255, 0.25);
     }
 
-    .form-submit {
-      width: 100%;
-      margin-top: 6px;
+    .cta-zalo:hover {
+      background: #0054cc;
+      transform: translateY(-2px);
+    }
+
+    .cta-phone {
+      background: #059669;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .cta-phone:hover {
+      background: #047857;
+      transform: translateY(-2px);
+    }
+
+    .cta-email {
+      background: var(--navy-dark);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(15, 37, 74, 0.2);
+    }
+
+    .cta-email:hover {
+      background: var(--blue-accent);
+      transform: translateY(-2px);
+    }
+
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-left small {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .cta-left span {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .copy-chip {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--navy-dark);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-chip:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-accent);
     }
 
     /* Toast */
@@ -801,20 +745,17 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--navy);
+      background: var(--navy-dark);
       color: #fff;
-      padding: 14px 20px;
+      padding: 13px 20px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       box-shadow: var(--shadow-md);
       transform: translateY(100px);
       opacity: 0;
       transition: var(--transition);
       z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .toast.show {
@@ -824,19 +765,20 @@
 
     /* Footer */
     footer {
-      padding: 36px 0;
+      padding: 28px 0;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border-soft);
-      margin-top: 40px;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      background: #fff;
     }
 
-    /* Scroll Reveal */
+    /* Reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .reveal.visible {
@@ -844,40 +786,30 @@
       transform: translateY(0);
     }
 
-    /* Responsive */
-    @media (max-width: 920px) {
-      .hero-grid,
-      .two-col-grid,
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 860px) {
+      .philosophy-card,
+      .achieve-grid,
       .method-grid,
-      .contact-wrapper {
+      .contact-section-box {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        padding: 40px 0;
+      .hero-card {
+        grid-template-columns: 175px 1fr;
+        gap: 22px;
+        padding: 24px;
       }
 
-      .hero-visual {
-        order: -1;
-      }
-
-      .avatar-wrapper {
-        width: 270px;
-        height: 320px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
-
-      .stat-item:nth-child(2)::after {
-        display: none;
+      .avatar-box {
+        width: 170px;
+        height: 200px;
       }
     }
 
-    @media (max-width: 680px) {
-      .nav-links,
+    /* Chỉ chuyển thành menu 3 gạch ở màn hình điện thoại nhỏ <= 660px */
+    @media (max-width: 660px) {
+      .nav-menu,
       .nav-cta {
         display: none;
       }
@@ -886,80 +818,76 @@
         display: block;
       }
 
-      .mobile-menu {
-        display: none;
-        flex-direction: column;
-        gap: 14px;
-        padding: 18px 24px 24px;
-        background: var(--bg-cream);
-        border-bottom: 1px solid var(--border-soft);
+      .hero {
+        padding: 28px 0;
       }
 
-      .mobile-menu.open {
-        display: flex;
-      }
-
-      .mobile-menu a {
-        text-decoration: none;
-        color: var(--navy);
-        font-weight: 700;
-        font-size: 1rem;
-      }
-
-      .contact-wrapper {
-        padding: 26px 20px;
-      }
-
-      .info-pills {
+      .hero-card {
         grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px 18px;
       }
 
-      .float-badge.top-left {
-        left: -10px;
+      .hero-intro-box {
+        text-align: left;
       }
 
-      .float-badge.bottom-right {
-        right: -10px;
+      .hero-highlights {
+        justify-content: center;
+      }
+
+      .avatar-box {
+        width: 190px;
+        height: 220px;
+      }
+
+      .section {
+        padding: 36px 0;
+      }
+
+      .philosophy-card,
+      .card,
+      .method-card,
+      .contact-section-box {
+        padding: 20px;
+      }
+
+      .copy-row {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Họa tiết nền Vật lí -->
-  <div class="physics-bg" aria-hidden="true">
-    <span class="physics-symbol sym-1">Ω</span>
-    <span class="physics-symbol sym-2">λ</span>
-    <span class="physics-symbol sym-3">v = λf</span>
-    <span class="physics-symbol sym-4">F = ma</span>
-  </div>
-
   <!-- Navbar -->
-  <header id="navbar">
-    <div class="container nav-inner">
+  <header id="header">
+    <div class="container nav-wrap">
       <a href="#" class="brand">
-        <span class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <span class="brand-mark">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)"/>
-            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/>
-            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/>
           </svg>
         </span>
-        <span>PHẠM QUỲNH LÂM</span>
+        <span>Gia Sư Vật Lí THPT</span>
       </a>
 
-      <ul class="nav-links">
+      <ul class="nav-menu">
         <li><a href="#gioi-thieu">Giới thiệu</a></li>
-        <li><a href="#hoc-van">Học vấn & Thành tích</a></li>
+        <li><a href="#thanh-tich">Thành tích</a></li>
         <li><a href="#phuong-phap">Phương pháp</a></li>
-        <li><a href="#lien-he">Liên hệ</a></li>
+        <li><a href="#hinh-thuc">Hình thức &amp; Liên hệ</a></li>
       </ul>
 
-      <a href="#lien-he" class="btn btn-primary nav-cta">Đăng ký học</a>
+      <a href="https://zalo.me/0961927008" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">
+        Nhắn Zalo học thử
+      </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
           <line x1="3" y1="18" x2="21" y2="18"/>
@@ -967,311 +895,266 @@
       </button>
     </div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#gioi-thieu" class="mobile-link">Giới thiệu</a>
-      <a href="#hoc-van" class="mobile-link">Học vấn & Thành tích</a>
-      <a href="#phuong-phap" class="mobile-link">Phương pháp</a>
-      <a href="#lien-he" class="mobile-link">Liên hệ</a>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#gioi-thieu" class="drawer-link">1. Giới thiệu bản thân</a>
+      <a href="#thanh-tich" class="drawer-link">2. Thành tích học tập</a>
+      <a href="#phuong-phap" class="drawer-link">3. Kinh nghiệm &amp; Phương pháp</a>
+      <a href="#hinh-thuc" class="drawer-link">4. Hình thức giảng dạy &amp; Liên hệ</a>
+      <a href="https://zalo.me/0961927008" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top: 4px;">Nhắn Zalo học thử</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero" id="gioi-thieu">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="dot"></span>
-            <span>Sẵn sàng nhận lớp Online • Luyện thi THPT</span>
-          </div>
-          <h1>Phạm Quỳnh Lâm</h1>
-          <div class="hero-subtitle">
-            <span>Gia Sư Vật Lí Luyện Thi THPT</span>
-            <span>•</span>
-            <span>ĐH Ngoại Thương (FTU)</span>
-          </div>
-          <p class="hero-desc">
-            Mình là sinh viên Đại học Ngoại thương với niềm đam mê Vật lí. Mình sẽ đồng hành cùng các bạn trong kì thi THPT môn Vật lí, giúp nâng cao tư duy logic để đạt kết quả tối đa; đồng thời củng cố kiến thức trước các kì thi ở trường để nâng cao GPA.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#lien-he" class="btn btn-primary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-              Liên hệ tư vấn ngay
-            </a>
-            <a href="#phuong-phap" class="btn btn-outline">Xem phương pháp dạy</a>
-          </div>
-
-          <div class="hero-tags">
-            <span class="tag-pill">🎓 Khoa học dữ liệu – FTU</span>
-            <span class="tag-pill">🏆 Giải Nhì HSG Tỉnh</span>
-            <span class="tag-pill">📍 Mỹ Hào, Hưng Yên</span>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="avatar-wrapper">
-            <div class="avatar-bg-shape"></div>
-            <div class="avatar-card">
-              <img src="avatar.jpg" alt="Chân dung gia sư Phạm Quỳnh Lâm" />
-            </div>
-
-            <div class="float-badge top-left">
-              <span class="float-icon">λ</span>
-              <div>
-                <div style="font-size: 0.72rem; color: #6b7280;">THPTQG Vật lí</div>
-                <div>9,25 điểm</div>
+    <!-- Hero: Ảnh trái - Giới thiệu phải -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <!-- Cột trái: Ảnh đại diện gọn gàng -->
+          <div class="hero-avatar-col">
+            <div class="avatar-box">
+              <img
+                src="avatar.jpg"
+                alt="Ảnh đại diện Gia sư Vật lí THPT"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+              />
+              <div class="avatar-fallback" id="avatarFallback">
+                <span style="font-size: 2rem; margin-bottom: 6px;">📷</span>
+                <span>Chép ảnh vào cùng thư mục với tên:<br><code>avatar.jpg</code></span>
               </div>
             </div>
 
-            <div class="float-badge bottom-right">
-              <span class="float-icon">Ω</span>
-              <div>
-                <div style="font-size: 0.72rem; color: #6b7280;">GPA Vật lí THPT</div>
-                <div>9,5 – 9,6 / 10</div>
-              </div>
+            <div class="avatar-caption">
+              <span class="mini-stat-pill">9,25đ THPTQG</span>
+              <span class="mini-stat-pill">GPA 9,6 – 9,5</span>
+            </div>
+          </div>
+
+          <!-- Cột phải: Tiêu đề & Lời giới thiệu -->
+          <div>
+            <div class="hero-subtop">Hồ sơ năng lực giảng dạy &amp; luyện thi</div>
+            <h1>GIA SƯ MÔN VẬT LÍ THPT</h1>
+            <div class="hero-degree">Sinh viên ngành Khoa học Dữ liệu — Trường Đại học Ngoại thương (FTU)</div>
+
+            <div class="hero-intro-box">
+              Mình là sinh viên ngành <strong>Khoa học Dữ liệu tại Trường Đại học Ngoại thương (FTU)</strong> với niềm đam mê sâu sắc dành cho Vật lí. Mình mong muốn đồng hành và hỗ trợ các bạn học sinh trong hành trình chinh phục môn Vật lí bậc THPT.
+            </div>
+
+            <div class="hero-highlights">
+              <span class="chip">🏆 Giải Nhì HSG Tỉnh (2025–2026)</span>
+              <span class="chip">📝 9,0 – 10đ Khảo sát Trường &amp; Sở</span>
+              <span class="chip">💻 Online 1–1 / Nhóm nhỏ (Google Meet)</span>
+              <span class="chip chip-promo">🎁 Tặng 01 buổi học thử miễn phí (Free)</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Stats -->
-    <section class="stats-strip reveal">
+    <!-- 1. Giới thiệu bản thân & Định hướng giảng dạy -->
+    <section class="section" id="gioi-thieu">
       <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-value">9,6</div>
-            <div class="stat-label">GPA Vật lí cao nhất</div>
+        <div class="section-head reveal">
+          <span class="section-num">Mục 01</span>
+          <h2 class="section-title">Giới thiệu bản thân &amp; Định hướng giảng dạy</h2>
+        </div>
+
+        <div class="philosophy-card reveal">
+          <div>
+            <p>
+              Xuất phát từ nền tảng tư duy phân tích của ngành <strong>Khoa học Dữ liệu</strong> kết hợp với kinh nghiệm học chuyên sâu Vật lí, định hướng giảng dạy của mình tập trung vào việc <strong>nâng cao tư duy logic và hiểu rõ bản chất hiện tượng</strong>.
+            </p>
+            <br />
+            <p>
+              Thay vì học thuộc lòng máy móc hay phụ thuộc vào các mẹo nhớ công thức rời rạc, học sinh sẽ được rèn luyện khả năng <strong>suy luận từ gốc rễ vấn đề</strong> để tự tin học tập môn Vật lí.
+            </p>
           </div>
-          <div class="stat-item">
-            <div class="stat-value">9,25</div>
-            <div class="stat-label">Điểm thi THPT môn Lý</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value">Giải Nhì</div>
-            <div class="stat-label">HSG Vật lí tỉnh Hưng Yên</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value">Online</div>
-            <div class="stat-label">Linh hoạt • Học phí thỏa thuận</div>
+
+          <div class="pillar-mini-list">
+            <div class="pillar-mini">🧠 Tư duy phân tích &amp; logic</div>
+            <div class="pillar-mini">🔬 Hiểu rõ bản chất hiện tượng</div>
+            <div class="pillar-mini">🚫 Không học thuộc lòng máy móc</div>
+            <div class="pillar-mini">🧭 Suy luận từ gốc rễ vấn đề</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Học vấn & Thành tích -->
-    <section class="section" id="hoc-van">
+    <!-- 2. Thành tích học tập nổi bật -->
+    <section class="section" id="thanh-tich">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">Nền tảng học thuật</span>
-          <h2 class="section-title">Học vấn & Thành tích</h2>
+        <div class="section-head reveal">
+          <span class="section-num">Mục 02</span>
+          <h2 class="section-title">Thành tích học tập nổi bật</h2>
         </div>
 
-        <div class="two-col-grid">
-          <!-- Học vấn -->
+        <div class="achieve-grid">
           <div class="card reveal">
-            <div class="card-head">
-              <div class="card-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-              </div>
-              <h3>Học vấn</h3>
-            </div>
+            <table class="achieve-table">
+              <thead>
+                <tr>
+                  <th>Hạng Mục Thành Tích</th>
+                  <th>Kết Quả Đạt Được</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Học sinh giỏi cấp Tỉnh môn Vật lí (Năm học 2025 – 2026)</td>
+                  <td>Giải Nhì</td>
+                </tr>
+                <tr>
+                  <td>Kỳ thi Tốt nghiệp THPT Quốc gia môn Vật lí</td>
+                  <td>9,25 điểm</td>
+                </tr>
+                <tr>
+                  <td>Điểm tổng kết (GPA) môn Vật lí THPT (Lớp 10 – 11 – 12)</td>
+                  <td>9,6 – 9,5 – 9,5</td>
+                </tr>
+                <tr>
+                  <td>Các kỳ thi khảo sát chất lượng cấp Trường &amp; Sở</td>
+                  <td>9,0 – 10 điểm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-            <div class="edu-school">Trường Đại học Ngoại thương (FTU)</div>
-            <div class="edu-major">Sinh viên ngành Khoa học dữ liệu</div>
-
+          <div class="card reveal">
+            <div class="gpa-card-title">📊 Điểm tổng kết (GPA) môn Vật lí</div>
             <div class="gpa-list">
               <div class="gpa-item">
-                <div class="gpa-top">
-                  <span>GPA Vật lí Lớp 10</span>
+                <div class="gpa-row">
+                  <span>Lớp 10</span>
                   <span>9,6 / 10</span>
                 </div>
-                <div class="gpa-bar">
+                <div class="gpa-track">
                   <div class="gpa-fill" data-width="96%"></div>
                 </div>
               </div>
 
               <div class="gpa-item">
-                <div class="gpa-top">
-                  <span>GPA Vật lí Lớp 11</span>
+                <div class="gpa-row">
+                  <span>Lớp 11</span>
                   <span>9,5 / 10</span>
                 </div>
-                <div class="gpa-bar">
+                <div class="gpa-track">
                   <div class="gpa-fill" data-width="95%"></div>
                 </div>
               </div>
 
               <div class="gpa-item">
-                <div class="gpa-top">
-                  <span>GPA Vật lí Lớp 12</span>
+                <div class="gpa-row">
+                  <span>Lớp 12</span>
                   <span>9,5 / 10</span>
                 </div>
-                <div class="gpa-bar">
+                <div class="gpa-track">
                   <div class="gpa-fill" data-width="95%"></div>
                 </div>
               </div>
             </div>
           </div>
-
-          <!-- Thành tích -->
-          <div class="card reveal">
-            <div class="card-head">
-              <div class="card-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="12" cy="8" r="6"/>
-                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-                </svg>
-              </div>
-              <h3>Thành tích nổi bật</h3>
-            </div>
-
-            <ul class="achievement-list">
-              <li class="achievement-item">
-                <div>🏆</div>
-                <div>
-                  <strong>Giải Nhì HSG Vật lí cấp tỉnh Hưng Yên</strong>
-                  <span>Khẳng định tư duy Vật lí chuyên sâu và khả năng giải quyết các bài toán vận dụng cao.</span>
-                </div>
-              </li>
-
-              <li class="achievement-item">
-                <div>📝</div>
-                <div>
-                  <strong>Điểm thi tốt nghiệp THPT môn Vật lí: 9,25</strong>
-                  <span>Trực tiếp trải nghiệm và chinh phục cấu trúc đề thi THPTQG với điểm số ấn tượng.</span>
-                </div>
-              </li>
-
-              <li class="achievement-item">
-                <div>🎯</div>
-                <div>
-                  <strong>Đạt 9–10 điểm các kì thi khảo sát trường, sở</strong>
-                  <span>Có kinh nghiệm thực chiến ôn thi THPT, nắm chắc chiến thuật làm bài và tránh bẫy đề thi.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Kinh nghiệm & Năng lực giảng dạy -->
+    <!-- 3. Kinh nghiệm & Phương pháp đào tạo -->
     <section class="section" id="phuong-phap">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">Kinh nghiệm & Năng lực giảng dạy</span>
-          <h2 class="section-title">Phương pháp tiếp cận</h2>
+        <div class="section-head reveal">
+          <span class="section-num">Mục 03</span>
+          <h2 class="section-title">Kinh nghiệm &amp; Phương pháp đào tạo</h2>
         </div>
 
         <div class="method-grid">
-          <div class="method-card reveal">
-            <div class="method-num">01</div>
-            <div>
-              <h4>Đi sâu vào bản chất Vật lí</h4>
-              <p>Không học máy móc, không phân dạng quá nhiều và không nhồi nhét công thức. Hiểu rõ hiện tượng để tự suy luận linh hoạt mọi dạng bài.</p>
-            </div>
-          </div>
+          <article class="method-card reveal">
+            <div class="method-badge">01</div>
+            <h3>Kinh nghiệm thực chiến luyện thi THPT</h3>
+            <p>Nắm vững cấu trúc đề thi và các dạng câu hỏi phân hóa từ mức độ nhận biết đến vận dụng cao; chia sẻ chiến thuật phân bổ thời gian và xử lí tình huống phòng thi hiệu quả.</p>
+          </article>
 
-          <div class="method-card reveal">
-            <div class="method-num">02</div>
-            <div>
-              <h4>Lộ trình cá nhân hóa theo năng lực</h4>
-              <p>Giảng dạy từ cơ bản đến nâng cao, điều chỉnh tốc độ và bài tập phù hợp với nền tảng cũng như mục tiêu riêng của từng học sinh.</p>
-            </div>
-          </div>
+          <article class="method-card reveal">
+            <div class="method-badge">02</div>
+            <h3>Lộ trình học tập cá nhân hóa</h3>
+            <p>Đánh giá năng lực đầu vào để xây dựng giáo án riêng biệt phù hợp với mục tiêu điểm số và tốc độ tiếp thu của từng học sinh.</p>
+          </article>
 
-          <div class="method-card reveal">
-            <div class="method-num">03</div>
-            <div>
-              <h4>Hỗ trợ học tập, nâng cao GPA</h4>
-              <p>Củng cố chắc chắn kiến thức nền tảng trước các kì kiểm tra trên lớp, giúp học sinh tự tin và bứt phá điểm số học bạ.</p>
-            </div>
-          </div>
-
-          <div class="method-card reveal">
-            <div class="method-num">04</div>
-            <div>
-              <h4>Kinh nghiệm thực chiến luyện thi THPT</h4>
-              <p>Truyền đạt tư duy logic, kỹ năng phân tích đề và chiến lược đạt mốc 9–10 điểm trong các kì thi khảo sát của trường, sở và THPTQG.</p>
-            </div>
-          </div>
+          <article class="method-card reveal">
+            <div class="method-badge">03</div>
+            <h3>Hệ thống bài tập &amp; chấm chữa chi tiết</h3>
+            <p>Biên soạn phiếu bài tập chọn lọc bám sát chuyên đề; theo sát tiến độ, chấm sửa lỗi sai cặn kẽ sau mỗi buổi học để học sinh rút kinh nghiệm ngay lập tức.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Liên hệ -->
-    <section class="section" id="lien-he">
+    <!-- 4. Hình thức giảng dạy & Thông tin liên hệ -->
+    <section class="section" id="hinh-thuc">
       <div class="container">
-        <div class="contact-wrapper reveal">
-          <div class="contact-info">
-            <h3>Đồng hành cùng bạn chinh phục môn Vật lí!</h3>
-            <p>Liên hệ trực tiếp qua số điện thoại hoặc để lại thông tin để trao đổi lộ trình học thử và mục tiêu điểm số.</p>
+        <div class="section-head reveal">
+          <span class="section-num">Mục 04</span>
+          <h2 class="section-title">Hình thức giảng dạy &amp; Thông tin liên hệ</h2>
+        </div>
 
-            <div class="info-pills">
-              <div class="info-pill">
-                <small>Hình thức học</small>
-                <strong>Học Online</strong>
-              </div>
-              <div class="info-pill">
-                <small>Học phí</small>
-                <strong>Thỏa thuận</strong>
-              </div>
+        <div class="contact-section-box reveal">
+          <div class="info-list">
+            <div class="info-item">
+              <small>Đối tượng nhận dạy</small>
+              <p>Học sinh THPT (Lớp 10, 11, 12) lấy lại gốc, nâng cao kiến thức và luyện thi THPT Quốc gia môn Vật lí.</p>
             </div>
 
-            <div class="contact-direct">
-              <div class="contact-row">
-                <div class="contact-row-left">
-                  <span>📞</span>
-                  <span id="phoneText">0961 927 008</span>
-                </div>
-                <button class="copy-btn" id="copyPhoneBtn" type="button">Sao chép SĐT</button>
-              </div>
+            <div class="info-item">
+              <small>Hình thức học</small>
+              <p>Học trực tuyến (Online) tương tác trực tiếp 1–1 hoặc nhóm nhỏ qua <strong>Google Meet</strong>.</p>
+            </div>
 
-              <div class="contact-row">
-                <div class="contact-row-left">
-                  <span>📍</span>
-                  <span>Mỹ Hào, Hưng Yên</span>
-                </div>
-                <a href="tel:0961927008" class="copy-btn" style="text-decoration: none;">Gọi ngay</a>
-              </div>
+            <div class="info-item promo">
+              <small>🎁 Ưu đãi đăng ký</small>
+              <p><strong>Tặng 01 buổi học thử miễn phí (Free)</strong> để đánh giá năng lực đầu vào và trải nghiệm phương pháp giảng dạy.</p>
             </div>
           </div>
 
-          <form class="contact-form" id="inquiryForm">
-            <h4>Đăng ký tư vấn học tập</h4>
-            <div class="form-group">
-              <label for="studentName">Họ và tên học sinh / phụ huynh</label>
-              <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" required />
+          <div class="direct-panel" id="lien-he">
+            <h3>Liên hệ trực tiếp</h3>
+            <p>Phụ huynh và học sinh chọn kênh liên hệ bên dưới để đặt lịch buổi học thử miễn phí:</p>
+
+            <div class="cta-stack">
+              <a href="https://zalo.me/0961927008" target="_blank" rel="noopener noreferrer" class="cta-btn cta-zalo">
+                <div class="cta-left">
+                  <span>💬</span>
+                  <div>
+                    <small>Nhắn tin qua Zalo</small>
+                    <span>Zalo: 0961 927 008</span>
+                  </div>
+                </div>
+                <span>→</span>
+              </a>
+
+              <a href="tel:0961927008" class="cta-btn cta-phone">
+                <div class="cta-left">
+                  <span>📞</span>
+                  <div>
+                    <small>Gọi điện thoại trực tiếp</small>
+                    <span>0961 927 008</span>
+                  </div>
+                </div>
+                <span>→</span>
+              </a>
+
+              <a href="mailto:qlam4431@gmail.com" class="cta-btn cta-email">
+                <div class="cta-left">
+                  <span>✉️</span>
+                  <div>
+                    <small>Gửi Email liên hệ</small>
+                    <span>qlam4431@gmail.com</span>
+                  </div>
+                </div>
+                <span>→</span>
+              </a>
             </div>
 
-            <div class="form-group">
-              <label for="studentPhone">Số điện thoại / Zalo liên hệ</label>
-              <input type="tel" id="studentPhone" placeholder="Ví dụ: 09xx xxx xxx" required />
+            <div class="copy-row">
+              <button type="button" class="copy-chip" id="copyPhone">📋 Sao chép SĐT</button>
+              <button type="button" class="copy-chip" id="copyEmail">📋 Sao chép Email</button>
             </div>
-
-            <div class="form-group">
-              <label for="studentGrade">Khối lớp & Mục tiêu</label>
-              <select id="studentGrade">
-                <option value="Lớp 12 - Luyện thi THPT">Lớp 12 – Luyện thi THPT</option>
-                <option value="Lớp 11 - Nâng cao GPA">Lớp 11 – Củng cố & nâng cao GPA</option>
-                <option value="Lớp 10 - Nền tảng Vật lí">Lớp 10 – Xây dựng nền tảng Vật lí</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="studentNote">Ghi chú thêm (tùy chọn)</label>
-              <textarea id="studentNote" rows="2" placeholder="Lịch rảnh, học lực hiện tại..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary form-submit">Gửi thông tin tư vấn</button>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1279,91 +1162,68 @@
 
   <footer>
     <div class="container">
-      <p>© 2025 <strong>Phạm Quỳnh Lâm</strong> – Gia sư Vật lí luyện thi THPT. Thiết kế từ đam mê Vật lí &amp; tư duy logic.</p>
+      <p>Hồ Sơ Gia Sư Vật Lí THPT — Khoa học Dữ liệu, ĐH Ngoại thương (FTU)</p>
     </div>
   </footer>
 
-  <!-- Toast thông báo -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // 1. Sticky Navbar shadow
-    const navbar = document.getElementById('navbar');
+    // Sticky header shadow
+    const header = document.getElementById('header');
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 20);
+      header.classList.toggle('scrolled', window.scrollY > 16);
     });
 
-    // 2. Mobile Menu Toggle
+    // Mobile drawer menu
     const menuToggle = document.getElementById('menuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
+      mobileDrawer.classList.toggle('open');
     });
 
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    document.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
     });
 
-    // 3. Toast helper
-    const toastEl = document.getElementById('toast');
-    let toastTimer;
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove('show');
-      }, 3200);
+    // Toast notification
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // 4. Copy phone number
-    const copyBtn = document.getElementById('copyPhoneBtn');
-    copyBtn.addEventListener('click', () => {
-      const phone = '0961927008';
-      navigator.clipboard.writeText(phone).then(() => {
-        showToast('Đã sao chép SĐT: 0961 927 008');
-      }).catch(() => {
-        showToast('SĐT liên hệ: 0961 927 008');
-      });
+    // Copy buttons
+    document.getElementById('copyPhone').addEventListener('click', () => {
+      navigator.clipboard.writeText('0961927008')
+        .then(() => showToast('Đã sao chép SĐT: 0961 927 008'))
+        .catch(() => showToast('SĐT / Zalo: 0961 927 008'));
     });
 
-    // 5. Scroll Reveal & Animate GPA Bars
-    const revealEls = document.querySelectorAll('.reveal');
-    const gpaBars = document.querySelectorAll('.gpa-fill');
+    document.getElementById('copyEmail').addEventListener('click', () => {
+      navigator.clipboard.writeText('qlam4431@gmail.com')
+        .then(() => showToast('Đã sao chép Email: qlam4431@gmail.com'))
+        .catch(() => showToast('Email: qlam4431@gmail.com'));
+    });
 
+    // Scroll reveal + GPA progress animation
+    const revealItems = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-
-          // Kích hoạt thanh GPA khi card Học vấn xuất hiện
-          const barsInside = entry.target.querySelectorAll('.gpa-fill');
-          barsInside.forEach(bar => {
+          entry.target.querySelectorAll('.gpa-fill').forEach(bar => {
             bar.style.width = bar.dataset.width;
           });
-
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.14 });
 
-    revealEls.forEach(el => observer.observe(el));
-
-    // 6. Xử lý Form đăng ký (Frontend preview)
-    const inquiryForm = document.getElementById('inquiryForm');
-    inquiryForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('studentName').value.trim();
-      const phone = document.getElementById('studentPhone').value.trim();
-
-      if (!name || !phone) {
-        showToast('Vui lòng điền đầy đủ họ tên và số điện thoại!');
-        return;
-      }
-
-      showToast(`Cảm ơn ${name}! Thông tin đã được ghi nhận. Bạn có thể gọi 0961 927 008 để trao đổi nhanh.`);
-      inquiryForm.reset();
-    });
+    revealItems.forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
