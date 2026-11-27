@@ -107,15 +107,9 @@
       white-space: nowrap;
     }
 
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-    }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #fff;
-    }
+    .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--blue-accent); transform: translateY(-1px); }
 
     .btn-outline {
@@ -125,16 +119,10 @@
     }
     .btn-outline:hover { border-color: var(--navy); background: var(--blue-soft); }
 
-    .btn-danger {
-      background: var(--red-soft);
-      color: var(--red-text);
-    }
+    .btn-danger { background: var(--red-soft); color: var(--red-text); }
     .btn-danger:hover { background: #fecaca; }
 
-    .btn-success {
-      background: var(--green-soft);
-      color: var(--green-text);
-    }
+    .btn-success { background: var(--green-soft); color: var(--green-text); }
     .btn-success:hover { background: #bbf7d0; }
 
     .role-pill {
@@ -146,10 +134,7 @@
       color: var(--blue-accent);
     }
 
-    .role-pill.admin {
-      background: var(--amber-soft);
-      color: var(--amber-text);
-    }
+    .role-pill.admin { background: var(--amber-soft); color: var(--amber-text); }
 
     /* AUTH VIEW */
     .auth-container {
@@ -178,10 +163,7 @@
       margin-bottom: 6px;
     }
 
-    .auth-header p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .auth-header p { font-size: 0.9rem; color: var(--text-muted); }
 
     .auth-tabs {
       display: grid;
@@ -262,6 +244,16 @@
     .alert-error { background: var(--red-soft); color: var(--red-text); }
     .alert-success { background: var(--green-soft); color: var(--green-text); }
 
+    .lock-notice {
+      background: var(--blue-soft);
+      color: var(--navy);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
     /* DASHBOARD LAYOUT */
     .dashboard-wrap {
       max-width: 1200px;
@@ -290,16 +282,8 @@
       margin-bottom: 16px;
     }
 
-    .user-mini-card strong {
-      display: block;
-      color: var(--navy-dark);
-      font-size: 0.98rem;
-    }
-
-    .user-mini-card span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .user-mini-card strong { display: block; color: var(--navy-dark); font-size: 0.98rem; }
+    .user-mini-card span { font-size: 0.8rem; color: var(--text-muted); }
 
     .side-nav {
       display: flex;
@@ -329,11 +313,7 @@
     .side-btn:hover { background: var(--bg-page); color: var(--navy-dark); }
     .side-btn.active { background: var(--navy); color: #fff; }
 
-    .main-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .main-panel { display: flex; flex-direction: column; gap: 20px; }
 
     .panel-header {
       background: var(--bg-surface);
@@ -501,6 +481,10 @@
 
       <!-- Form Đăng ký -->
       <form id="registerForm" class="hidden">
+        <div class="lock-notice">
+          🔒 <strong>Lớp học nội bộ:</strong> Chỉ những email đã nhắn tin đăng ký và được gia sư duyệt trước mới có thể tạo tài khoản.
+        </div>
+
         <div class="form-group">
           <label for="regName">Họ và tên học viên</label>
           <input type="text" id="regName" class="form-control" placeholder="Nguyễn Văn An" required />
@@ -523,7 +507,7 @@
         </div>
 
         <div class="form-group">
-          <label for="regEmail">Email đăng ký</label>
+          <label for="regEmail">Email đã gửi cho gia sư</label>
           <input type="email" id="regEmail" class="form-control" placeholder="example@gmail.com" required />
         </div>
 
@@ -664,7 +648,7 @@
       </div>
       <ul class="side-nav" id="adminSideNav">
         <li><button class="side-btn active" data-panel="adm-overview">📊 Tổng quan lớp học</button></li>
-        <li><button class="side-btn" data-panel="adm-students">👥 Quản lý học viên</button></li>
+        <li><button class="side-btn" data-panel="adm-students">👥 Quản lý & Duyệt học viên</button></li>
         <li><button class="side-btn" data-panel="adm-schedule">📅 Tạo & Xếp lịch học</button></li>
         <li><button class="side-btn" data-panel="adm-assign">📚 Giao bài tập mới</button></li>
         <li><button class="side-btn" data-panel="adm-grade">✅ Chấm bài & Nhận xét</button></li>
@@ -675,7 +659,7 @@
       <div class="panel-header">
         <div>
           <h2>Bảng điều khiển Gia sư (Admin)</h2>
-          <p>Quản lý học viên, lịch dạy Google Meet, giao bài tập và chấm điểm trực tiếp trên Supabase</p>
+          <p>Duyệt email học viên, xếp lịch dạy Google Meet, giao bài tập và chấm điểm</p>
         </div>
         <button type="button" class="btn btn-outline" id="refreshAdminBtn">🔄 Tải lại dữ liệu</button>
       </div>
@@ -684,7 +668,7 @@
       <div class="adm-tab-panel" id="adm-overview">
         <div class="stats-row" style="margin-bottom: 20px;">
           <div class="stat-card">
-            <small>Tổng số học viên</small>
+            <small>Học viên đã tạo tài khoản</small>
             <strong id="statTotalStudents">0</strong>
           </div>
           <div class="stat-card">
@@ -698,19 +682,44 @@
         </div>
 
         <div class="content-card">
-          <h3>📌 Trạng thái hệ thống</h3>
+          <h3>🔒 Quy trình duyệt học viên mới</h3>
           <p style="font-size: 0.92rem; color: var(--text-muted);">
-            • Hệ thống đã kết nối trực tiếp với cơ sở dữ liệu Supabase.<br />
-            • Học viên mới tự đăng ký tài khoản sẽ tự động hiển thị ở mục <strong>Quản lý học viên</strong>.<br />
-            • Mọi lịch học, bài tập và điểm số bạn lưu tại đây sẽ hiển thị ngay lập tức trên tài khoản của học viên.
+            1. Học viên nhắn tin qua Zalo/Facebook gửi địa chỉ Email cho bạn.<br />
+            2. Bạn vào mục <strong>Quản lý & Duyệt học viên</strong> $\rightarrow$ nhập email đó vào ô <strong>Thêm Email được phép đăng ký</strong>.<br />
+            3. Chỉ những email nằm trong danh sách này mới có thể tự tạo tài khoản trên trang web (người lạ nhập email khác sẽ bị chặn ngay).
           </p>
         </div>
       </div>
 
-      <!-- Tab: Quản lý học viên -->
+      <!-- Tab: Quản lý & Duyệt học viên -->
       <div class="adm-tab-panel hidden" id="adm-students">
         <div class="content-card">
-          <h3>👥 Danh sách học viên đã đăng ký</h3>
+          <h3>🔑 Cấp quyền đăng ký cho Email học viên mới</h3>
+          <form id="approveEmailForm" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <input type="email" id="approveEmailInput" class="form-control" style="flex:2; min-width:220px;" placeholder="Nhập email học viên gửi (VD: an.nguyen@gmail.com)" required />
+            <input type="text" id="approveNoteInput" class="form-control" style="flex:1; min-width:160px;" placeholder="Ghi chú (VD: Em An - Lớp 12)" />
+            <button type="submit" class="btn btn-primary" id="approveEmailBtn">+ Duyệt Email này</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Email được phép đăng ký</th>
+                  <th>Ghi chú học viên</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="approvedEmailsTableBody">
+                <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Chưa có email nào trong danh sách duyệt.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>👥 Danh sách học viên đã tạo tài khoản thành công</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -874,7 +883,6 @@
     let currentProfile = null;
     let studentsCache = [];
 
-    // Elements
     const authSection = document.getElementById('authSection');
     const studentDashboard = document.getElementById('studentDashboard');
     const adminDashboard = document.getElementById('adminDashboard');
@@ -994,7 +1002,7 @@
       btn.disabled = true;
       btn.textContent = 'Đang đăng nhập...';
 
-      const email = document.getElementById('loginEmail').value.trim();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
 
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -1012,20 +1020,36 @@
       }
     });
 
-    // Đăng ký học viên
+    // Đăng ký học viên (CÓ KIỂM TRA KHÓA EMAIL ĐÃ DUYỆT)
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert();
       const btn = document.getElementById('regSubmitBtn');
       btn.disabled = true;
-      btn.textContent = 'Đang tạo tài khoản...';
+      btn.textContent = 'Đang kiểm tra quyền đăng ký...';
 
       const full_name = document.getElementById('regName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
       const grade = document.getElementById('regGrade').value;
-      const email = document.getElementById('regEmail').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const password = document.getElementById('regPassword').value;
 
+      // 1. Kiểm tra xem email đã được Admin duyệt trong bảng approved_emails chưa
+      const { data: approved, error: checkErr } = await sb
+        .from('approved_emails')
+        .select('email')
+        .eq('email', email)
+        .maybeSingle();
+
+      if (checkErr || !approved) {
+        btn.disabled = false;
+        btn.textContent = 'Tạo tài khoản học viên';
+        showAlert('Email này chưa được gia sư kích hoạt! Vui lòng nhắn tin Zalo gửi email cho gia sư trước khi tạo tài khoản.');
+        return;
+      }
+
+      // 2. Nếu hợp lệ thì tiến hành tạo tài khoản
+      btn.textContent = 'Đang tạo tài khoản...';
       const { data, error } = await sb.auth.signUp({ email, password });
 
       if (error) {
@@ -1049,14 +1073,14 @@
         btn.textContent = 'Tạo tài khoản học viên';
 
         if (profileErr) {
-          showAlert('Tạo tài khoản thành công nhưng lỗi lưu hồ sơ: ' + profileErr.message);
+          showAlert('Lỗi lưu hồ sơ học viên: ' + profileErr.message);
           return;
         }
 
         if (data.session) {
           await loadUserAndRender(data.user);
         } else {
-          showAlert('Đăng ký thành công! Vui lòng kiểm tra email xác nhận hoặc đăng nhập ngay.', 'success');
+          showAlert('Tạo tài khoản thành công! Bạn có thể chuyển sang tab Đăng nhập ngay.', 'success');
           registerForm.reset();
         }
       }
@@ -1075,7 +1099,7 @@
       hideAlert();
     });
 
-    // Kiểm tra phiên đăng nhập sẵn có khi mở trang
+    // Kiểm tra phiên sẵn có
     (async function initSession() {
       const { data: { session } } = await sb.auth.getSession();
       if (session && session.user) {
@@ -1089,11 +1113,77 @@
     async function loadAllAdminData() {
       await loadAdminStudents();
       await Promise.all([
+        loadApprovedEmails(),
         loadAdminSchedules(),
         loadAdminAssignments(),
         loadAdminSubmissions()
       ]);
     }
+
+    // Admin: Thêm email được duyệt
+    document.getElementById('approveEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('approveEmailBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+
+      const email = document.getElementById('approveEmailInput').value.trim().toLowerCase();
+      const note = document.getElementById('approveNoteInput').value.trim();
+
+      const { error } = await sb.from('approved_emails').upsert({ email, note });
+
+      btn.disabled = false;
+      btn.textContent = '+ Duyệt Email này';
+
+      if (error) {
+        alert('Lỗi duyệt email: ' + error.message);
+        return;
+      }
+
+      e.target.reset();
+      await loadApprovedEmails();
+    });
+
+    // Admin: Tải danh sách email đã duyệt
+    async function loadApprovedEmails() {
+      const { data, error } = await sb
+        .from('approved_emails')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      const tbody = document.getElementById('approvedEmailsTableBody');
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--red-text);">Lỗi tải danh sách: ${escapeHtml(error.message)}</td></tr>`;
+        return;
+      }
+
+      const list = data || [];
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Chưa có email nào được duyệt.</td></tr>`;
+        return;
+      }
+
+      const registeredEmails = new Set(studentsCache.map(s => (s.email || '').toLowerCase()));
+
+      tbody.innerHTML = list.map(item => {
+        const isRegistered = registeredEmails.has(item.email.toLowerCase());
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.email)}</strong></td>
+            <td>${escapeHtml(item.note || '—')}</td>
+            <td>${isRegistered ? '<span class="badge badge-green">Đã tạo tài khoản</span>' : '<span class="badge badge-amber">Chờ học viên đăng ký</span>'}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="removeApprovedEmail('${escapeHtml(item.email)}')">Thu hồi</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.removeApprovedEmail = async (email) => {
+      if (!confirm(`Xóa ${email} khỏi danh sách cho phép đăng ký?`)) return;
+      const { error } = await sb.from('approved_emails').delete().eq('email', email);
+      if (error) alert('Lỗi xóa: ' + error.message);
+      else await loadApprovedEmails();
+    };
 
     async function loadAdminStudents() {
       const { data, error } = await sb
@@ -1124,7 +1214,6 @@
         `).join('');
       }
 
-      // Đổ dữ liệu vào 2 ô chọn học viên (Xếp lịch & Giao bài)
       const schSelect = document.getElementById('scheduleStudentSelect');
       const assSelect = document.getElementById('assignStudentSelect');
       const optionsHtml = studentsCache.map(s =>
@@ -1166,7 +1255,6 @@
       await loadAdminSchedules();
     });
 
-    // Admin: Tải danh sách lịch học
     async function loadAdminSchedules() {
       const { data, error } = await sb
         .from('schedules')
@@ -1251,7 +1339,6 @@
       await loadAdminAssignments();
     });
 
-    // Admin: Tải danh sách bài tập đã giao
     async function loadAdminAssignments() {
       const { data, error } = await sb
         .from('assignments')
@@ -1292,7 +1379,6 @@
       }
     };
 
-    // Admin: Tải bài nộp & Chấm điểm
     async function loadAdminSubmissions() {
       const [{ data: subs, error: subErr }, { data: assigns }] = await Promise.all([
         sb.from('submissions').select('*').order('submitted_at', { ascending: false }),
@@ -1375,7 +1461,6 @@
       const submissions = subRes.data || [];
       const subByAssign = Object.fromEntries(submissions.map(s => [s.assignment_id, s]));
 
-      // 1. Thống kê tổng quan
       const upcoming = schedules.filter(s => s.status !== 'Đã hoàn thành');
       const pendingAssigns = assignments.filter(a => !subByAssign[a.id]);
       const gradedSubs = submissions.filter(s => s.score !== null && s.score !== undefined);
@@ -1387,7 +1472,6 @@
       document.getElementById('stuStatPending').textContent = pendingAssigns.length + ' bài';
       document.getElementById('stuStatAvg').textContent = avgScore === '--' ? '--' : avgScore + 'đ';
 
-      // 2. Bảng lịch học sắp tới (Tổng quan)
       const ovBody = document.getElementById('stuOverviewScheduleBody');
       if (upcoming.length === 0) {
         ovBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Hiện chưa có buổi học sắp tới.</td></tr>`;
@@ -1402,7 +1486,6 @@
         `).join('');
       }
 
-      // 3. Bảng toàn bộ lịch học
       const schBody = document.getElementById('stuScheduleTableBody');
       if (schedules.length === 0) {
         schBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Gia sư chưa xếp lịch học cho bạn.</td></tr>`;
@@ -1418,7 +1501,6 @@
         `).join('');
       }
 
-      // 4. Danh sách bài tập & Khung nộp bài
       const assContainer = document.getElementById('stuAssignmentsContainer');
       if (assignments.length === 0) {
         assContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Hiện chưa có bài tập nào được giao.</p>`;
@@ -1450,7 +1532,6 @@
         }).join('');
       }
 
-      // 5. Bảng điểm & Nhận xét
       const resBody = document.getElementById('stuResultsTableBody');
       const assignMap = Object.fromEntries(assignments.map(a => [a.id, a.title]));
       if (gradedSubs.length === 0) {
