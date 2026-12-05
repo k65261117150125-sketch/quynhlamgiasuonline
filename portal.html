@@ -530,7 +530,7 @@
       </div>
       <ul class="side-nav" id="studentSideNav">
         <li><button class="side-btn active" data-panel="stu-overview">🏠 Tổng quan</button></li>
-        <li><button class="side-btn" data-panel="stu-schedule">📅 Lịch học cá nhân</button></li>
+        <li><button class="side-btn" data-panel="stu-schedule">📅 Lịch học</button></li>
         <li><button class="side-btn" data-panel="stu-assignments">📝 Bài tập & Nộp bài</button></li>
         <li><button class="side-btn" data-panel="stu-results">📊 Điểm & Nhận xét</button></li>
       </ul>
@@ -540,7 +540,7 @@
       <div class="panel-header">
         <div>
           <h2>Không gian học tập của bạn</h2>
-          <p>Theo dõi lịch học Google Meet, bài tập chuyên đề và đánh giá chi tiết từ gia sư</p>
+          <p>Theo dõi lịch học, bài tập chuyên đề và đánh giá chi tiết từ gia sư</p>
         </div>
         <a href="https://zalo.me/0961927008" target="_blank" class="btn btn-primary">💬 Nhắn Zalo Gia sư</a>
       </div>
@@ -571,18 +571,17 @@
                   <th>Chuyên đề</th>
                   <th>Ngày & Giờ</th>
                   <th>Trạng thái</th>
-                  <th>Phòng học</th>
                 </tr>
               </thead>
               <tbody id="stuOverviewScheduleBody">
-                <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Đang tải dữ liệu...</td></tr>
+                <tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Đang tải dữ liệu...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Tab: Lịch học cá nhân -->
+      <!-- Tab: Lịch học -->
       <div class="stu-tab-panel hidden" id="stu-schedule">
         <div class="content-card">
           <h3>📅 Toàn bộ lịch học của bạn</h3>
@@ -593,12 +592,11 @@
                   <th>Ngày học</th>
                   <th>Giờ học</th>
                   <th>Nội dung / Chuyên đề</th>
-                  <th>Phòng học</th>
                   <th>Trạng thái</th>
                 </tr>
               </thead>
               <tbody id="stuScheduleTableBody">
-                <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Chưa có lịch học nào.</td></tr>
+                <tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Chưa có lịch học nào.</td></tr>
               </tbody>
             </table>
           </div>
@@ -659,7 +657,7 @@
       <div class="panel-header">
         <div>
           <h2>Bảng điều khiển Gia sư (Admin)</h2>
-          <p>Duyệt học viên mới, xếp lịch dạy Google Meet, giao bài tập và chấm điểm</p>
+          <p>Duyệt học viên mới, xếp lịch dạy, giao bài tập và chấm điểm</p>
         </div>
         <button type="button" class="btn btn-outline" id="refreshAdminBtn">🔄 Tải lại dữ liệu</button>
       </div>
@@ -723,10 +721,11 @@
                   <th>Khối lớp</th>
                   <th>SĐT / Zalo</th>
                   <th>Email</th>
+                  <th>Thao tác</th>
                 </tr>
               </thead>
               <tbody id="adminStudentsTableBody">
-                <tr><td colspan="4" style="color: var(--text-muted); text-align: center;">Đang tải danh sách học viên...</td></tr>
+                <tr><td colspan="5" style="color: var(--text-muted); text-align: center;">Đang tải danh sách học viên...</td></tr>
               </tbody>
             </table>
           </div>
@@ -759,10 +758,6 @@
                 <label>Khung giờ *</label>
                 <input type="text" id="scheduleTime" class="form-control" placeholder="19:30 - 21:00" required />
               </div>
-            </div>
-            <div class="form-group">
-              <label>Link Google Meet</label>
-              <input type="url" id="scheduleMeetLink" class="form-control" placeholder="https://meet.google.com/..." />
             </div>
             <button type="submit" class="btn btn-primary" id="saveScheduleBtn">+ Lưu lịch học</button>
           </form>
@@ -1125,7 +1120,7 @@
       const tbody = document.getElementById('adminStudentsTableBody');
 
       if (error) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--red-text);">Lỗi tải học viên: ${escapeHtml(error.message)}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--red-text);">Lỗi tải học viên: ${escapeHtml(error.message)}</td></tr>`;
         return;
       }
 
@@ -1154,9 +1149,9 @@
         `).join('');
       }
 
-      // 2. Bảng học viên chính thức
+      // 2. Bảng học viên chính thức (có nút Xóa)
       if (approvedList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Chưa có học viên nào được duyệt.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Chưa có học viên nào được duyệt.</td></tr>`;
       } else {
         tbody.innerHTML = approvedList.map(s => `
           <tr>
@@ -1164,6 +1159,7 @@
             <td><span class="badge badge-blue">${escapeHtml(s.grade || 'THPT')}</span></td>
             <td>${escapeHtml(s.phone || '—')}</td>
             <td>${escapeHtml(s.email || '—')}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}', '${escapeHtml(s.full_name)}')">Xóa</button></td>
           </tr>
         `).join('');
       }
@@ -1196,6 +1192,16 @@
       await loadAdminStudents();
     };
 
+    window.deleteStudent = async (studentId, name) => {
+      if (!confirm(`Bạn chắc chắn muốn xóa học viên "${name}" khỏi danh sách?`)) return;
+      const { error } = await sb.from('profiles').delete().eq('id', studentId);
+      if (error) {
+        alert('Lỗi xóa học viên: ' + error.message);
+        return;
+      }
+      await loadAdminStudents();
+    };
+
     // Admin: Tạo lịch học (Công khai hoặc riêng từng học viên)
     document.getElementById('adminScheduleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1208,7 +1214,7 @@
         topic: document.getElementById('scheduleTopic').value.trim(),
         session_date: document.getElementById('scheduleDate').value,
         time_slot: document.getElementById('scheduleTime').value.trim(),
-        meet_link: document.getElementById('scheduleMeetLink').value.trim() || null,
+        meet_link: null,
         status: 'Sắp tới'
       };
 
@@ -1383,7 +1389,7 @@
         <tr>
           <td><strong>${escapeHtml(studentMap[sub.student_id] || 'Học viên')}</strong></td>
           <td>${escapeHtml(assignMap[sub.assignment_id] || 'Bài tập')}</td>
-          <td><a href="${escapeHtml(sub.submission_url)}" target="_blank" class="btn btn-outline btn-sm">Xem bài nộp</a></td>
+          <td><a href="${escapeHtml(sub.submission_url)}" target="_blank" class="btn btn-outline btn-sm">📄 Xem bài nộp</a></td>
           <td>
             <input type="number" id="score-${sub.id}" step="0.25" min="0" max="10"
               class="form-control" style="width: 85px;" value="${sub.score ?? ''}" placeholder="9.5" />
@@ -1450,28 +1456,26 @@
 
       const ovBody = document.getElementById('stuOverviewScheduleBody');
       if (upcoming.length === 0) {
-        ovBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Hiện chưa có buổi học sắp tới.</td></tr>`;
+        ovBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Hiện chưa có buổi học sắp tới.</td></tr>`;
       } else {
         ovBody.innerHTML = upcoming.slice(0, 3).map(s => `
           <tr>
             <td><strong>${escapeHtml(s.topic)}</strong></td>
             <td>${formatDate(s.session_date)} • ${escapeHtml(s.time_slot)}</td>
             <td><span class="badge badge-blue">${escapeHtml(s.status)}</span></td>
-            <td>${s.meet_link ? `<a href="${escapeHtml(s.meet_link)}" target="_blank" class="btn btn-primary btn-sm">Vào Google Meet</a>` : '—'}</td>
           </tr>
         `).join('');
       }
 
       const schBody = document.getElementById('stuScheduleTableBody');
       if (schedules.length === 0) {
-        schBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Gia sư chưa xếp lịch học cho bạn.</td></tr>`;
+        schBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Gia sư chưa xếp lịch học cho bạn.</td></tr>`;
       } else {
         schBody.innerHTML = schedules.map(s => `
           <tr>
             <td>${formatDate(s.session_date)}</td>
             <td>${escapeHtml(s.time_slot)}</td>
             <td><strong>${escapeHtml(s.topic)}</strong></td>
-            <td>${s.meet_link ? `<a href="${escapeHtml(s.meet_link)}" target="_blank" class="btn btn-outline btn-sm">Mở Meet</a>` : '—'}</td>
             <td><span class="badge ${s.status === 'Đã hoàn thành' ? 'badge-green' : 'badge-blue'}">${escapeHtml(s.status)}</span></td>
           </tr>
         `).join('');
@@ -1494,15 +1498,17 @@
                 ${statusBadge}
               </div>
               ${a.description ? `<p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">${escapeHtml(a.description)}</p>` : ''}
-              ${a.file_url ? `<p style="margin-bottom:12px;"><a href="${escapeHtml(a.file_url)}" target="_blank" class="btn btn-outline btn-sm">📄 Xem / Tải đề bài</a></p>` : ''}
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <input type="url" id="sub-url-${a.id}" class="form-control" style="flex:1; min-width:220px;"
-                  value="${existingSub ? escapeHtml(existingSub.submission_url) : ''}"
-                  placeholder="Dán link Google Drive / Ảnh bài làm của bạn..." />
-                <button type="button" class="btn btn-primary" onclick="submitHomework(${a.id}, ${existingSub ? existingSub.id : 'null'})">
-                  ${existingSub ? 'Cập nhật bài nộp' : 'Nộp bài làm'}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                ${a.file_url ? `<a href="${escapeHtml(a.file_url)}" target="_blank" class="btn btn-outline btn-sm">📄 Xem / Tải đề bài</a>` : ''}
+                ${existingSub ? `<a href="${escapeHtml(existingSub.submission_url)}" target="_blank" class="btn btn-success btn-sm">👁 Xem bài đã nộp</a>` : ''}
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <input type="file" id="sub-file-${a.id}" accept="image/*,.pdf" class="form-control" style="flex:1; min-width:220px; padding:8px 12px;" />
+                <button type="button" id="sub-btn-${a.id}" class="btn btn-primary" onclick="submitHomework(${a.id}, ${existingSub ? existingSub.id : 'null'})">
+                  ${existingSub ? 'Nộp lại file mới' : '📤 Tải lên & Nộp bài'}
                 </button>
               </div>
+              <small style="display:block; margin-top:6px; color:var(--text-muted);">Hỗ trợ: Ảnh chụp bài làm (.jpg, .png) hoặc file .pdf</small>
             </div>
           `;
         }).join('');
@@ -1525,28 +1531,54 @@
     }
 
     window.submitHomework = async (assignmentId, existingSubId) => {
-      const urlInput = document.getElementById(`sub-url-${assignmentId}`).value.trim();
-      if (!urlInput) {
-        alert('Vui lòng dán link bài làm (Google Drive / Ảnh) trước khi nộp!');
+      const fileInput = document.getElementById(`sub-file-${assignmentId}`);
+      const btn = document.getElementById(`sub-btn-${assignmentId}`);
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert('Vui lòng chọn ảnh bài làm hoặc file PDF trước khi nộp!');
         return;
       }
+
+      btn.disabled = true;
+      btn.textContent = 'Đang tải file lên...';
+
+      const fileExt = file.name.split('.').pop();
+      const filePath = `${currentUser.id}/${assignmentId}_${Date.now()}.${fileExt}`;
+
+      const { error: uploadErr } = await sb.storage
+        .from('submissions')
+        .upload(filePath, file, { upsert: true });
+
+      if (uploadErr) {
+        btn.disabled = false;
+        btn.textContent = existingSubId ? 'Nộp lại file mới' : '📤 Tải lên & Nộp bài';
+        alert('Lỗi tải file lên: ' + uploadErr.message);
+        return;
+      }
+
+      const { data: pubData } = sb.storage.from('submissions').getPublicUrl(filePath);
+      const fileUrl = pubData.publicUrl;
 
       let error;
       if (existingSubId) {
         ({ error } = await sb
           .from('submissions')
-          .update({ submission_url: urlInput, submitted_at: new Date().toISOString() })
+          .update({ submission_url: fileUrl, submitted_at: new Date().toISOString() })
           .eq('id', existingSubId));
       } else {
         ({ error } = await sb.from('submissions').insert({
           assignment_id: assignmentId,
           student_id: currentUser.id,
-          submission_url: urlInput
+          submission_url: fileUrl
         }));
       }
 
+      btn.disabled = false;
+
       if (error) {
-        alert('Lỗi nộp bài: ' + error.message);
+        btn.textContent = existingSubId ? 'Nộp lại file mới' : '📤 Tải lên & Nộp bài';
+        alert('Lỗi lưu bài nộp: ' + error.message);
         return;
       }
 
